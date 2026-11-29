@@ -37,7 +37,7 @@ jobs:
   deploy:
     name: Deploy to EC2
     needs: test
-    if: github.ref == 'refs/heads/master'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - name: Download jar
@@ -53,8 +53,8 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           source: target/BloggingSystem-1.0.jar
-          # Your deploy script picks it up from here.
-          target: /tmp/app.jar
+          # readyApp script picks it up from here.
+          target: /home/ec2-user/app.jar
 
       - name: Run deploy script on EC2
         uses: appleboy/ssh-action@v1
