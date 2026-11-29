@@ -8,6 +8,7 @@
     <main>
         <div th:fragment="single-post" id="main-content" hx-on:htmx:load="initSidebar(); highlightOnInitialLoad();">
             <header id="post-header">
+
                 <div id="post-header-content">
                     <img th:if="${!entry.thumbnailUrl.isBlank()}" th:src="${entry.thumbnailUrl}" th:alt="${entry.thumbnailAlt}" class="post-thumbnail"/>
                     <h1 th:text="${entry.title}" id="entry-title"></h1>
@@ -25,7 +26,10 @@
                     </div>
                     <p th:if="${entry.categoryNames.size() == 0}">No associated categories.</p>
                 </section>
-                <small th:if="${entry.updatedAt != null}" th:text="'Updated ' + ${@timeUtil.toRelativeTime(entry.updatedAt)}"></small>
+                <div>
+                    <button class="btn-secondary" hx-get="/blog" hx-target="#main-content" hx-swap="outerHTML swap:150ms show:window:top">&#8592 Back to Blog</button><br><br>
+                    <small th:if="${entry.updatedAt != null}" th:text="'Updated ' + ${@timeUtil.toRelativeTime(entry.updatedAt)}"></small>
+                </div>
             </header>
 
             <noscript>
