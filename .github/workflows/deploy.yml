@@ -54,7 +54,7 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           source: target/BloggingSystem-1.0.jar
           # readyApp script picks it up from here.
-          target: /home/ec2-user/BloggingSystem-1.0.jar
+          target: /home/ec2-user/
 
       - name: Run deploy script on EC2
         uses: appleboy/ssh-action@v1
