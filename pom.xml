@@ -29,6 +29,7 @@
     <properties>
         <java.version>25</java.version>
         <start-class>com.webdev.bloggingsystem.BloggingSystemApplication</start-class>
+        <tomcat.version>11.0.29</tomcat.version>
     </properties>
 
     <dependencies>
